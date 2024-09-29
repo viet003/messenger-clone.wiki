@@ -1,5 +1,3 @@
-# Tài liệu thiết kế phần mềm (SDD) - Messenger-Clone
-
 ## Mục lục
 
 - [1. Giới thiệu](#1-giới-thiệu)
