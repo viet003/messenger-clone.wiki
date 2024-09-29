@@ -1,5 +1,3 @@
-# Tài liệu yêu cầu phần mềm (SRS) - Messenger-Clone
-
 ## Mục lục
 
 - [1. Giới thiệu](#1-giới-thiệu)
