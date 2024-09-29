@@ -1,6 +1,3 @@
-
-# Hướng dẫn cài đặt - Messenger-Clone
-
 ## Mục lục
 
 - [1. Yêu cầu hệ thống](#1-yêu-cầu-hệ-thống)
@@ -140,5 +137,3 @@ npm start
 Bây giờ bạn có thể truy cập vào ứng dụng **Messenger-Clone** qua trình duyệt tại địa chỉ `http://localhost:3000` và bắt đầu sử dụng.
 
 ---
-
-Chúc bạn cài đặt thành công!
