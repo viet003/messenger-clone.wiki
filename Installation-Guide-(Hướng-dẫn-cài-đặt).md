@@ -1,112 +1,144 @@
+
+# Hướng dẫn cài đặt - Messenger-Clone
+
 ## Mục lục
 
-- [1. Giới thiệu](#1-giới-thiệu)
-- [2. Cài đặt ứng dụng](#2-cài-đặt-ứng-dụng)
-  - [2.1. Cài đặt trên máy tính](#21-cài-đặt-trên-máy-tính)
-  - [2.2. Cài đặt trên thiết bị di động](#22-cài-đặt-trên-thiết-bị-di-động)
-- [3. Hướng dẫn sử dụng](#3-hướng-dẫn-sử-dụng)
-  - [3.1. Đăng ký tài khoản](#31-đăng-ký-tài-khoản)
-  - [3.2. Đăng nhập](#32-đăng-nhập)
-  - [3.3. Gửi và nhận tin nhắn](#33-gửi-và-nhận-tin-nhắn)
-  - [3.4. Tạo nhóm chat](#34-tạo-nhóm-chat)
-  - [3.5. Quản lý nhóm chat](#35-quản-lý-nhóm-chat)
-- [4. Thông báo](#4-thông-báo)
-- [5. Cài đặt tài khoản](#5-cài-đặt-tài-khoản)
-- [6. Các vấn đề thường gặp](#6-các-vấn-đề-thường-gặp)
-- [7. Liên hệ hỗ trợ](#7-liên-hệ-hỗ-trợ)
+- [1. Yêu cầu hệ thống](#1-yêu-cầu-hệ-thống)
+- [2. Cài đặt Backend](#2-cài-đặt-backend)
+  - [2.1. Cài đặt Node.js và NPM](#21-cài-đặt-nodejs-và-npm)
+  - [2.2. Cài đặt MongoDB](#22-cài-đặt-mongodb)
+  - [2.3. Cấu hình tệp môi trường](#23-cấu-hình-tệp-môi-trường)
+  - [2.4. Chạy ứng dụng Backend](#24-chạy-ứng-dụng-backend)
+- [3. Cài đặt Frontend](#3-cài-đặt-frontend)
+  - [3.1. Cài đặt Node.js và NPM](#31-cài-đặt-nodejs-và-npm)
+  - [3.2. Cài đặt React.js](#32-cài-đặt-reactjs)
+  - [3.3. Chạy ứng dụng Frontend](#33-chạy-ứng-dụng-frontend)
+- [4. Chạy ứng dụng đầy đủ](#4-chạy-ứng-dụng-đầy-đủ)
 
 ---
 
-## 1. Giới thiệu
+## 1. Yêu cầu hệ thống
 
-**Messenger-Clone** là một ứng dụng nhắn tin trực tuyến, cho phép người dùng gửi tin nhắn văn bản, hình ảnh, và tạo nhóm chat để giao tiếp với bạn bè và đồng nghiệp. Ứng dụng được phát triển với giao diện thân thiện và dễ sử dụng.
+Trước khi cài đặt **Messenger-Clone**, bạn cần đảm bảo rằng hệ thống của mình đáp ứng các yêu cầu sau:
 
----
-
-## 2. Cài đặt ứng dụng
-
-### 2.1. Cài đặt trên máy tính
-1. Truy cập vào trang web chính thức của Messenger-Clone: `https://messenger-clone.com`.
-2. Nhấp vào nút **Tải xuống** và chọn phiên bản phù hợp cho hệ điều hành của bạn (Windows, macOS, Linux).
-3. Sau khi tải xuống, mở tệp cài đặt và làm theo các bước hướng dẫn trên màn hình.
-
-### 2.2. Cài đặt trên thiết bị di động
-1. Mở Google Play (Android) hoặc App Store (iOS).
-2. Tìm kiếm **Messenger-Clone** và chọn ứng dụng từ kết quả tìm kiếm.
-3. Nhấp vào **Cài đặt** và đợi quá trình cài đặt hoàn tất.
+- **Node.js** phiên bản 14.x trở lên
+- **NPM** phiên bản 6.x trở lên
+- **MongoDB** phiên bản 4.x hoặc mới hơn
+- **Git** để quản lý mã nguồn
+- Trình duyệt web hiện đại như Google Chrome hoặc Firefox
 
 ---
 
-## 3. Hướng dẫn sử dụng
+## 2. Cài đặt Backend
 
-### 3.1. Đăng ký tài khoản
-1. Mở ứng dụng Messenger-Clone.
-2. Nhấp vào nút **Đăng ký**.
-3. Điền đầy đủ thông tin cá nhân: tên, email, mật khẩu.
-4. Nhấp vào **Xác nhận** để hoàn tất quá trình đăng ký.
+### 2.1. Cài đặt Node.js và NPM
 
-### 3.2. Đăng nhập
-1. Mở ứng dụng Messenger-Clone.
-2. Nhập địa chỉ email và mật khẩu của bạn.
-3. Nhấp vào **Đăng nhập**.
+Để bắt đầu, bạn cần cài đặt **Node.js** và **NPM**:
 
-### 3.3. Gửi và nhận tin nhắn
-1. Chọn một người dùng từ danh sách bạn bè hoặc nhóm chat.
-2. Nhập tin nhắn vào ô văn bản ở cuối màn hình.
-3. Nhấp vào nút **Gửi** hoặc nhấn **Enter** để gửi tin nhắn.
-4. Tin nhắn mới sẽ xuất hiện trong danh sách hội thoại theo thời gian thực.
+- Truy cập trang web [Node.js](https://nodejs.org/) và tải xuống phiên bản Node.js phù hợp với hệ điều hành của bạn.
+- Làm theo hướng dẫn để cài đặt Node.js và NPM.
 
-### 3.4. Tạo nhóm chat
-1. Nhấp vào biểu tượng **Tạo nhóm** trên thanh điều hướng.
-2. Đặt tên nhóm và thêm thành viên từ danh sách bạn bè.
-3. Nhấp vào **Tạo** để hoàn tất việc tạo nhóm.
+Kiểm tra cài đặt bằng cách chạy các lệnh sau trong terminal/cmd:
 
-### 3.5. Quản lý nhóm chat
-1. Mở nhóm chat mà bạn muốn quản lý.
-2. Nhấp vào biểu tượng **Quản lý nhóm** (dấu ba chấm ở góc trên cùng).
-3. Bạn có thể thêm hoặc xóa thành viên, thay đổi tên nhóm, hoặc xóa nhóm.
+```bash
+node -v
+npm -v
+```
 
----
+### 2.2. Cài đặt MongoDB
 
-## 4. Thông báo
+1. Truy cập trang [MongoDB](https://www.mongodb.com/try/download/community) và tải xuống phiên bản MongoDB cho hệ điều hành của bạn.
+2. Cài đặt MongoDB theo hướng dẫn từ trang chủ.
+3. Sau khi cài đặt xong, chạy MongoDB bằng lệnh sau:
 
-Messenger-Clone cung cấp các thông báo đẩy để bạn không bỏ lỡ bất kỳ tin nhắn nào:
-- Khi có tin nhắn mới.
-- Khi được mời tham gia nhóm chat.
-- Khi có thay đổi trong cài đặt nhóm.
+```bash
+mongod
+```
 
-Để bật hoặc tắt thông báo:
-1. Mở ứng dụng và truy cập **Cài đặt**.
-2. Nhấp vào mục **Thông báo** và bật/tắt các thông báo bạn muốn nhận.
+### 2.3. Cấu hình tệp môi trường
 
----
+Tạo một tệp `.env` trong thư mục gốc của dự án backend với nội dung như sau:
 
-## 5. Cài đặt tài khoản
+```bash
+PORT=5000
+MONGO_URI=mongodb://localhost:27017/messenger-clone
+JWT_SECRET=your_jwt_secret
+```
 
-Bạn có thể chỉnh sửa các thông tin cá nhân trong **Cài đặt tài khoản**:
-1. Truy cập **Cài đặt** từ biểu tượng bánh răng trên thanh điều hướng.
-2. Chọn **Tài khoản**.
-3. Bạn có thể thay đổi ảnh đại diện, tên hiển thị, và cập nhật mật khẩu.
+### 2.4. Chạy ứng dụng Backend
 
----
+1. Tải về mã nguồn của **Messenger-Clone**:
 
-## 6. Các vấn đề thường gặp
+```bash
+git clone https://github.com/your-repository/messenger-clone.git
+```
 
-### 6.1. Không thể đăng nhập
-- Kiểm tra xem bạn có nhập đúng email và mật khẩu không.
-- Đảm bảo rằng bạn có kết nối Internet.
-- Nếu bạn quên mật khẩu, nhấp vào **Quên mật khẩu** để đặt lại.
+2. Cài đặt các package cần thiết:
 
-### 6.2. Không nhận được tin nhắn
-- Kiểm tra kết nối Internet của bạn.
-- Đảm bảo rằng bạn đã bật thông báo cho ứng dụng.
-- Thử làm mới danh sách tin nhắn hoặc khởi động lại ứng dụng.
+```bash
+cd messenger-clone/backend
+npm install
+```
+
+3. Chạy ứng dụng backend:
+
+```bash
+npm start
+```
+
+Nếu mọi thứ đúng, bạn sẽ thấy thông báo **Server is running on port 5000**.
 
 ---
 
-## 7. Liên hệ hỗ trợ
+## 3. Cài đặt Frontend
 
-Nếu bạn gặp phải bất kỳ vấn đề nào khi sử dụng ứng dụng Messenger-Clone, vui lòng liên hệ với chúng tôi qua:
-- **Email**: support@messenger-clone.com
-- **Số điện thoại**: +84-123-456-789
-- **Trang web hỗ trợ**: `https://messenger-clone.com/support`
+### 3.1. Cài đặt Node.js và NPM
+
+Nếu bạn đã cài đặt Node.js và NPM trong phần cài đặt backend, hãy bỏ qua bước này.
+
+### 3.2. Cài đặt React.js
+
+Ứng dụng frontend của **Messenger-Clone** được xây dựng bằng **React.js**.
+
+1. Trong thư mục `messenger-clone/frontend`, cài đặt các package cần thiết:
+
+```bash
+cd ../frontend
+npm install
+```
+
+### 3.3. Chạy ứng dụng Frontend
+
+Sau khi cài đặt thành công các package, bạn có thể chạy ứng dụng frontend bằng lệnh:
+
+```bash
+npm start
+```
+
+Ứng dụng sẽ tự động mở trên trình duyệt ở địa chỉ `http://localhost:3000`.
+
+---
+
+## 4. Chạy ứng dụng đầy đủ
+
+Để chạy cả **backend** và **frontend** cùng lúc:
+
+1. Mở một terminal/cmd để chạy **backend**:
+
+```bash
+cd messenger-clone/backend
+npm start
+```
+
+2. Mở một terminal/cmd khác để chạy **frontend**:
+
+```bash
+cd messenger-clone/frontend
+npm start
+```
+
+Bây giờ bạn có thể truy cập vào ứng dụng **Messenger-Clone** qua trình duyệt tại địa chỉ `http://localhost:3000` và bắt đầu sử dụng.
+
+---
+
+Chúc bạn cài đặt thành công!
