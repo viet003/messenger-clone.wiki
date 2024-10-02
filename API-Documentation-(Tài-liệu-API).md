@@ -1,42 +1,160 @@
-## Mục lục
+## Giới thiệu
 
-- [1. Giới thiệu](#1-giới-thiệu)
-- [2. Xác thực (Authentication)](#2-xác-thực-authentication)
-  - [2.1. Đăng ký (Sign Up)](#21-đăng-ký-sign-up)
-  - [2.2. Đăng nhập (Login)](#22-đăng-nhập-login)
-  - [2.3. Đăng xuất (Logout)](#23-đăng-xuất-logout)
-- [3. Người dùng (Users)](#3-người-dùng-users)
-  - [3.1. Lấy thông tin người dùng](#31-lấy-thông-tin-người-dùng)
-  - [3.2. Cập nhật hồ sơ người dùng](#32-cập-nhật-hồ-sơ-người-dùng)
-- [4. Tin nhắn (Messages)](#4-tin-nhắn-messages)
-  - [4.1. Gửi tin nhắn](#41-gửi-tin-nhắn)
-  - [4.2. Lấy danh sách tin nhắn](#42-lấy-danh-sách-tin-nhắn)
-- [5. Nhóm chat (Group Chats)](#5-nhóm-chat-group-chats)
-  - [5.1. Tạo nhóm chat](#51-tạo-nhóm-chat)
-  - [5.2. Thêm thành viên vào nhóm](#52-thêm-thành-viên-vào-nhóm)
-  - [5.3. Lấy thông tin nhóm](#53-lấy-thông-tin-nhóm)
-- [6. WebSocket API](#6-websocket-api)
-  - [6.1. Nhận tin nhắn mới](#61-nhận-tin-nhắn-mới)
+Đây là tài liệu API cho ứng dụng Messenger Clone, cung cấp các endpoint để giao tiếp với server của ứng dụng. Tất cả các yêu cầu phải được thực hiện qua giao thức HTTPS và yêu cầu có token xác thực trong phần header.
 
----
+## Authentication
 
-## 1. Giới thiệu
+### Đăng nhập
 
-**Messenger-Clone API** cung cấp các điểm cuối (API endpoints) để xây dựng các tính năng chính của ứng dụng nhắn tin bao gồm đăng ký, đăng nhập, gửi tin nhắn, tạo nhóm chat, và quản lý hồ sơ người dùng. API sử dụng giao thức **RESTful** với các yêu cầu HTTP và phản hồi dưới định dạng **JSON**.
+- **Endpoint:** `/api/auth/login`
+- **Phương thức:** POST
+- **Mô tả:** Đăng nhập và nhận token xác thực.
+- **Tham số yêu cầu:**
+  - `email`: (string) Địa chỉ email của người dùng.
+  - `password`: (string) Mật khẩu của người dùng.
 
----
-
-## 2. Xác thực (Authentication)
-
-### 2.1. Đăng ký (Sign Up)
-
-- **Endpoint**: `/api/auth/signup`
-- **Method**: `POST`
-- **Mô tả**: Tạo tài khoản mới cho người dùng.
-- **Body**:
+- **Phản hồi:**
   ```json
   {
-    "name": "John Doe",
-    "email": "johndoe@example.com",
-    "password": "password123"
+    "token": "jwt_token",
+    "user": {
+      "id": 1,
+      "name": "Nguyen Van A",
+      "email": "user@example.com"
+    }
   }
+  ```
+
+### Đăng ký
+
+- **Endpoint:** `/api/auth/register`
+- **Phương thức:** POST
+- **Mô tả:** Tạo tài khoản mới.
+- **Tham số yêu cầu:**
+  - `name`: (string) Tên người dùng.
+  - `email`: (string) Địa chỉ email.
+  - `password`: (string) Mật khẩu.
+
+- **Phản hồi:**
+  ```json
+  {
+    "message": "Đăng ký thành công, vui lòng xác minh email."
+  }
+  ```
+
+## User
+
+### Thông tin người dùng
+
+- **Endpoint:** `/api/user/profile`
+- **Phương thức:** GET
+- **Mô tả:** Lấy thông tin cá nhân của người dùng đã đăng nhập.
+- **Tham số yêu cầu:** Không có (yêu cầu xác thực).
+
+- **Phản hồi:**
+  ```json
+  {
+    "id": 1,
+    "name": "Nguyen Van A",
+    "email": "user@example.com",
+    "created_at": "2023-10-01T12:34:56Z"
+  }
+  ```
+
+## Chat
+
+### Gửi tin nhắn
+
+- **Endpoint:** `/api/chat/send`
+- **Phương thức:** POST
+- **Mô tả:** Gửi tin nhắn mới trong một cuộc trò chuyện.
+- **Tham số yêu cầu:**
+  - `chat_id`: (int) ID của cuộc trò chuyện.
+  - `message`: (string) Nội dung tin nhắn.
+
+- **Phản hồi:**
+  ```json
+  {
+    "message_id": 123,
+    "chat_id": 1,
+    "sender_id": 1,
+    "message": "Xin chào!",
+    "timestamp": "2023-10-02T10:00:00Z"
+  }
+  ```
+
+### Nhận tin nhắn
+
+- **Endpoint:** `/api/chat/messages/{chat_id}`
+- **Phương thức:** GET
+- **Mô tả:** Lấy danh sách tin nhắn trong một cuộc trò chuyện.
+- **Tham số yêu cầu:**
+  - `chat_id`: (int) ID của cuộc trò chuyện.
+
+- **Phản hồi:**
+  ```json
+  [
+    {
+      "message_id": 123,
+      "chat_id": 1,
+      "sender_id": 1,
+      "message": "Xin chào!",
+      "timestamp": "2023-10-02T10:00:00Z"
+    },
+    {
+      "message_id": 124,
+      "chat_id": 1,
+      "sender_id": 2,
+      "message": "Chào bạn!",
+      "timestamp": "2023-10-02T10:01:00Z"
+    }
+  ]
+  ```
+
+## Conversations
+
+### Tạo cuộc trò chuyện mới
+
+- **Endpoint:** `/api/conversations/create`
+- **Phương thức:** POST
+- **Mô tả:** Tạo cuộc trò chuyện mới.
+- **Tham số yêu cầu:**
+  - `participants`: (array) Danh sách ID người tham gia.
+
+- **Phản hồi:**
+  ```json
+  {
+    "chat_id": 1,
+    "participants": [1, 2],
+    "created_at": "2023-10-02T09:00:00Z"
+  }
+  ```
+
+### Lấy danh sách cuộc trò chuyện
+
+- **Endpoint:** `/api/conversations`
+- **Phương thức:** GET
+- **Mô tả:** Lấy danh sách các cuộc trò chuyện của người dùng.
+- **Tham số yêu cầu:** Không có (yêu cầu xác thực).
+
+- **Phản hồi:**
+  ```json
+  [
+    {
+      "chat_id": 1,
+      "last_message": "Xin chào!",
+      "participants": [1, 2],
+      "updated_at": "2023-10-02T10:00:00Z"
+    },
+    {
+      "chat_id": 2,
+      "last_message": "Chào bạn!",
+      "participants": [1, 3],
+      "updated_at": "2023-10-02T09:30:00Z"
+    }
+  ]
+  ```
+
+## Kết luận
+
+Đây là các API cơ bản của Messenger Clone để hỗ trợ người dùng thực hiện các thao tác như đăng ký, đăng nhập, gửi và nhận tin nhắn, cũng như quản lý cuộc trò chuyện.
